@@ -1,0 +1,14 @@
+// babel.config.json
+// Tells Babel to compile modern JS + ES modules to CommonJS for Jest.
+// Only used in test; production runs Node's native ESM.
+{
+  "presets": [
+    [
+      "@babel/preset-env",
+      {
+        "targets": { "node": "current" },
+        "modules": "commonjs"
+      }
+    ]
+  ]
+}
