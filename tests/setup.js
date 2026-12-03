@@ -19,3 +19,5 @@ process.env.RATE_LIMIT_WINDOW_MS = '900000';
 process.env.RATE_LIMIT_MAX = '1000';
 process.env.AUTH_RATE_LIMIT_WINDOW_MS = '900000';
 process.env.AUTH_RATE_LIMIT_MAX = '1000';
+process.env.KEY_RATE_LIMIT_WINDOW_MS = '900000';
+process.env.KEY_RATE_LIMIT_MAX = '1000';

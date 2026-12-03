@@ -24,6 +24,7 @@ jest.mock('mongoose', () => ({
   connect: jest.fn().mockResolvedValue(undefined),
   connection: { readyState: 1 },
   Schema: class {
+    static Types = { ObjectId: String };
     constructor() {}
     plugin() {}
     virtual() { return { get: () => {} }; }

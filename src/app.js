@@ -14,6 +14,7 @@ import { env } from './config/env.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import authRoutes from './routes/authRoutes.js';
 import healthRoutes from './routes/healthRoutes.js';
+import keyRoutes from './routes/keyRoutes.js';
 
 const app = express();
 
@@ -58,6 +59,7 @@ const authLimiter = rateLimit({
 
 app.use('/health', healthRoutes);
 app.use('/api/auth', authLimiter, authRoutes);
+app.use('/api/keys', keyRoutes);
 
 // 404 handler — catches any route that didn't match above
 app.use((req, res) => {

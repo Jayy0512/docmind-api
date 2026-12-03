@@ -23,7 +23,9 @@ const envSchema = z.object({
   JWT_ACCESS_EXPIRES_IN: z.string().default('15m'),
   JWT_REFRESH_EXPIRES_IN: z.string().default('7d'),
 
-  ENCRYPTION_KEY: z.string().length(64, 'ENCRYPTION_KEY must be 64 hex chars (32 bytes)'),
+  ENCRYPTION_KEY: z
+    .string()
+    .regex(/^[0-9a-fA-F]{64}$/, 'ENCRYPTION_KEY must be 64 hex chars (32 bytes)'),
 
   GEMINI_EMBEDDING_MODEL: z.string().default('text-embedding-004'),
   GEMINI_ANSWER_MODEL: z.string().default('gemini-1.5-flash-latest'),
@@ -32,6 +34,8 @@ const envSchema = z.object({
   RATE_LIMIT_MAX: z.string().default('100'),
   AUTH_RATE_LIMIT_WINDOW_MS: z.string().default('900000'),
   AUTH_RATE_LIMIT_MAX: z.string().default('10'),
+  KEY_RATE_LIMIT_WINDOW_MS: z.string().default('900000'),
+  KEY_RATE_LIMIT_MAX: z.string().default('5'),
 
   ALLOWED_ORIGINS: z.string().default('http://localhost:5173'),
 });
