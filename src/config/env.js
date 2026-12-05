@@ -36,6 +36,14 @@ const envSchema = z.object({
   AUTH_RATE_LIMIT_MAX: z.string().default('10'),
   KEY_RATE_LIMIT_WINDOW_MS: z.string().default('900000'),
   KEY_RATE_LIMIT_MAX: z.string().default('5'),
+  UPLOAD_RATE_LIMIT_WINDOW_MS: z.string().default('900000'),
+  UPLOAD_RATE_LIMIT_MAX: z.string().default('10'),
+
+  MAX_FILE_SIZE_BYTES: z.string().default('5242880'),
+  MAX_DOCS_PER_USER: z.string().default('20'),
+  MAX_TOTAL_BYTES_PER_USER: z.string().default('20971520'),
+  MAX_EXTRACTED_TEXT_CHARS: z.string().default('500000'),
+  MAX_PDF_PAGES: z.string().default('100'),
 
   ALLOWED_ORIGINS: z.string().default('http://localhost:5173'),
 });

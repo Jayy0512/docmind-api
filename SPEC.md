@@ -16,8 +16,8 @@ TECH STACK (do not add other major dependencies without asking)
 CORE FEATURES
 1. Register / login / refresh / logout. Roles: user, admin.
 2. BYOK: user saves their Gemini key. Server validates it with a tiny test call, encrypts it with AES-256-GCM (ENCRYPTION_KEY from .env) before saving, never logs it, never returns it (only masked last 4 chars). User can replace or delete it.
-3. Document upload (PDF/TXT, size limit) creates an ingestion job (pending, processing, done, failed).
-4. Background worker (in-process, polls the jobs collection): extract text, split into overlapping chunks, embed using the user's key, store chunks + vectors.
+3. Document upload (PDF/TXT, size limit) extracts text at upload time, stores `rawText` on Document, and creates an ingestion job (pending, processing, done, failed).
+4. Background worker (in-process, polls the jobs collection): split `rawText` into overlapping chunks, embed using the user's key, store chunks + vectors, and unset `rawText` when done.
 5. Ask endpoint: embed the question, vector-search ONLY that user's chunks, build the prompt, call Gemini with the user's key, return the answer + source chunks (document name, chunk number).
 6. Per-user rate limit and daily usage counters. Clear errors for invalid key, quota exceeded, and timeout (retry with backoff).
 7. Admin: list users and usage stats (never keys or document contents).
