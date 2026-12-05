@@ -52,7 +52,7 @@ export async function register(req, res, next) {
     // 1. Validate request body
     const result = registerSchema.safeParse(req.body);
     if (!result.success) {
-      return next(createError(400, result.error.errors[0].message));
+      return next(createError(400, result.error.issues[0].message));
     }
     const { name, email, password } = result.data;
 
@@ -88,7 +88,7 @@ export async function login(req, res, next) {
   try {
     const result = loginSchema.safeParse(req.body);
     if (!result.success) {
-      return next(createError(400, result.error.errors[0].message));
+      return next(createError(400, result.error.issues[0].message));
     }
     const { email, password } = result.data;
 
@@ -128,7 +128,7 @@ export async function refresh(req, res, next) {
   try {
     const result = refreshSchema.safeParse(req.body);
     if (!result.success) {
-      return next(createError(400, result.error.errors[0].message));
+      return next(createError(400, result.error.issues[0].message));
     }
     const { refreshToken } = result.data;
 

@@ -52,7 +52,7 @@ const envSchema = z.object({
 const parsed = envSchema.safeParse(process.env);
 
 if (!parsed.success) {
-  console.error('❌  Invalid environment variables:\n', parsed.error.format());
+  console.error('❌  Invalid environment variables:\n', z.treeifyError(parsed.error));
   process.exit(1); // crash early so we never start with broken config
 }
 

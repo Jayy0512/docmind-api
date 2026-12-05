@@ -18,7 +18,7 @@ import { createError } from '../middleware/errorHandler.js';
 
 const saveKeySchema = z.object({
   apiKey: z
-    .string({ required_error: 'apiKey is required' })
+    .string({ error: 'apiKey is required' })
     .trim()
     .min(10, 'API key is too short')
     .max(200, 'API key is too long'),
@@ -32,7 +32,7 @@ export async function saveKey(req, res, next) {
   try {
     const result = saveKeySchema.safeParse(req.body);
     if (!result.success) {
-      return next(createError(400, result.error.errors[0].message));
+      return next(createError(400, result.error.issues[0].message));
     }
 
     const { apiKey } = result.data;
